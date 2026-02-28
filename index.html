@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>For You 🌸</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            overflow: hidden;
+            background: linear-gradient(to top, #7ec850 20%, #b6f0a5 40%, #fceabb 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* Floating flowers */
+        .flower {
+            position: absolute;
+            font-size: 24px;
+            animation: float 10s linear infinite;
+            opacity: 0.8;
+        }
+
+        @keyframes float {
+            from {
+                transform: translateY(100vh);
+            }
+            to {
+                transform: translateY(-10vh);
+            }
+        }
+
+        /* Envelope */
+        .envelope {
+            width: 200px;
+            height: 140px;
+            background: #fff;
+            position: relative;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: 0.5s;
+        }
+
+        .envelope:before {
+            content: '';
+            position: absolute;
+            top: -70px;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 100px solid transparent;
+            border-right: 100px solid transparent;
+            border-bottom: 70px solid #fff;
+            transition: 0.5s;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Password Screen */
+        .container {
+            text-align: center;
+            color: #333;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .hint {
+            margin-bottom: 15px;
+            font-size: 18px;
+            opacity: 0.8;
+        }
+
+        input {
+            padding: 12px;
+            width: 250px;
+            border-radius: 25px;
+            border: none;
+            outline: none;
+            text-align: center;
+            font-size: 16px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 10px 25px;
+            border: none;
+            border-radius: 25px;
+            background: #333;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #555;
+        }
+
+        #message {
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: 500;
+        }
+
+        /* Success message */
+        .loveMessage {
+            font-size: 28px;
+            color: #2d572c;
+            text-align: center;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Floating flowers -->
+    <script>
+        for (let i = 0; i < 20; i++) {
+            let flower = document.createElement("div");
+            flower.className = "flower";
+            flower.innerHTML = "🌸";
+            flower.style.left = Math.random() * 100 + "vw";
+            flower.style.animationDuration = (5 + Math.random() * 5) + "s";
+            document.body.appendChild(flower);
+        }
+    </script>
+
+    <!-- Envelope -->
+    <div class="envelope" onclick="openLetter()" id="envelope"></div>
+
+    <!-- Password Section -->
+    <div class="container hidden" id="passwordSection">
+        <h1>I Miss You</h1>
+        <div class="hint">Hint: Who do you love the most?</div>
+        <input type="text" id="secretInput" placeholder="Type your answer...">
+        <br>
+        <button onclick="checkSecret()">Unlock</button>
+        <div id="message"></div>
+    </div>
+
+    <!-- Final Message -->
+    <div class="loveMessage hidden" id="finalMessage">
+        You unlocked it 🤍<br><br>
+        I miss you more than sunsets miss the sun.<br>
+        Always you. 🌿
+    </div>
+
+    <script>
+        function openLetter() {
+            document.getElementById("envelope").classList.add("hidden");
+            document.getElementById("passwordSection").classList.remove("hidden");
+        }
+
+        function checkSecret() {
+            var input = document.getElementById("secretInput").value;
+            var correctWord = "Mehroz";
+
+            if (input === correctWord) {
+                document.getElementById("passwordSection").classList.add("hidden");
+                document.getElementById("finalMessage").classList.remove("hidden");
+            } else {
+                document.getElementById("message").innerHTML = "Not quite… try again 🤍";
+            }
+        }
+    </script>
+
+</body>
+</html>
